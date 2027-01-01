@@ -66,6 +66,26 @@ def log_mag(fspec):
     return np.log1p(np.abs(fspec))
 
 
+def stack_rows(paths, out_path):
+    """把几张「单排小图」竖着拼成一张大图（保留每排小图本身，Notion 里直接贴单排图）。"""
+    ims = [Image.open(p).convert("RGB") for p in paths]
+    w = max(i.width for i in ims)
+    h = sum(i.height for i in ims)
+    canvas = Image.new("RGB", (w, h), "white")
+    y = 0
+    for im in ims:
+        canvas.paste(im, (0, y))
+        y += im.height
+    canvas.save(out_path, optimize=True)
+    return out_path
+
+
+def psnr_u8(a, b):
+    """两张 0..255 尺度的图之间的 PSNR（dB）。"""
+    mse = float(np.mean((np.asarray(a, np.float64) - np.asarray(b, np.float64)) ** 2))
+    return 10 * np.log10(255.0 ** 2 / mse) if mse > 0 else float("inf")
+
+
 def main_center(a, frac=0.5):
     """截取中心 frac 比例的区域（频谱图用来看低频团块）。"""
     h, w = a.shape
