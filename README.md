@@ -30,6 +30,8 @@ python run_all.py        # 一键跑完 00~04，产出图在 out/
 python 05_selfcheck.py   # 交互式自测 10 题，≥ 8 分过关
 ```
 
+第 1 站的过关自述与关键数字速查：`station01-what-is-an-image/SUMMARY.md`
+
 ## 数据来源
 
 - `station01-what-is-an-image/data/cxr_normal_pa_8bit.tif`
